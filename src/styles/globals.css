@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Homies design tokens. Colors were measured from the images in references/ on
+ * 2026-12-07 (CLAUDE.md §6). Every pair used for text is measured in
+ * src/lib/__tests__/contrast.test.ts: add the pair there when adding a color.
+ */
+@theme {
+  --color-paper: #ffffff; /* the page: their posts and printed menu are white */
+  --color-navy: #233a80; /* the bears' outline and every word */
+  --color-navy-soft: #4f6199; /* supporting text: navy at 80% on white */
+  --color-sun: #f5dc35; /* their yellow: a highlight behind navy, never text on white */
+  --color-mist: #eef1f8; /* quiet fill behind a photo that has not loaded */
+  --color-rule: #bdc4d9; /* decorative hairlines, like the rules on their menu */
+  --color-focus: #233a80;
+
+  --font-sans:
+    var(--font-inter-tight), ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Headings: heavy and tight, the closest free match to their menu (decision D2). */
+@utility display {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+@layer base {
+  html {
+    /* Keeps a focused or jumped-to element clear of the sticky menu bar (WCAG 2.4.11). */
+    scroll-padding-top: 4.75rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
