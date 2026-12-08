@@ -69,8 +69,8 @@ request on 2026-12-07 so the business can be shown a first draft.
   that address; ours ends in `-tan`.
 - After every deploy, check the live address signed out: the page returns 200,
   the `og:image` tag points at the live address, `robots.txt` says
-  `Disallow: /`, and `npm run check:browser -- https://homies-coffee-tan.vercel.app`
-  passes.
+  `Allow: /`, the page still carries `<meta name="robots" content="noindex, nofollow">`,
+  and `npm run check:browser -- https://homies-coffee-tan.vercel.app` passes.
 
 ### The developer's decisions of 2026-12-08 (showcasing)
 
@@ -83,6 +83,11 @@ request on 2026-12-07 so the business can be shown a first draft.
   `content/pages.ts`; the developer's name and address are `conceptBy` in
   `lib/site-config.ts`.
 - **Search stays off** (D12). Never set `NEXT_PUBLIC_ALLOW_INDEXING=true` here.
+- **`robots.txt` allows crawlers** (the developer's request, 2026-12-08), so
+  LinkedIn and other apps can build a link preview; `Disallow: /` had blocked
+  it. Search stays off through the `noindex` tag in the layout. Do not put
+  `Disallow: /` back: a search engine that may not read a page never sees its
+  `noindex` tag and can still list the bare address.
 - The demo is listed on the developer's own site (`~/Projects/personalWebsite`,
   `src/content/projects.ts`). That project has its own rules and branches.
 
@@ -281,8 +286,9 @@ Rules:
 - The link-preview image is `src/app/opengraph-image.png`. Never set
   `openGraph.images` in metadata: an explicit list replaces the file.
 - `NEXT_PUBLIC_ALLOW_INDEXING=true` is the only thing that lets search engines
-  in. `NEXT_PUBLIC_SITE_URL` must be set on any deployment, or the preview
-  image's address points at localhost.
+  in: it removes the `noindex` tag. `robots.txt` allows crawling either way.
+  `NEXT_PUBLIC_SITE_URL` must be set on any deployment, or the preview image's
+  address points at localhost.
 - Next.js 16: `priority` on images is deprecated, use `preload`. Layouts are
   typed with `LayoutProps<"/">`. `typedRoutes` is on. The installed version's
   docs are in `node_modules/next/dist/docs/`.
