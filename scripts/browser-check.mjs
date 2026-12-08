@@ -187,10 +187,11 @@ async function main() {
         const loaded = once("Page.loadEventFired");
         await send("Page.navigate", { url: BASE + route });
         await loaded;
-        // Scroll through the page so lazy images start loading, return to the top,
-        // then wait for them: on a cold server the first resize takes a moment.
+        // Scroll through the page, return to the top, then ask every lazy image to
+        // load and wait for it. Headless Chrome does not always start a lazy image
+        // during a fast scroll, and a cold server takes a moment to resize one.
         await evaluate(
-          `(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await Promise.all([...document.images].map((img) => img.complete ? null : new Promise((r) => { img.addEventListener('load', r); img.addEventListener('error', r); setTimeout(r, 5000); }))); await new Promise((r) => setTimeout(r, 300)); })()`,
+          `(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.complete ? null : new Promise((r) => { img.addEventListener('load', r); img.addEventListener('error', r); setTimeout(r, 8000); }); })); await new Promise((r) => setTimeout(r, 300)); })()`,
         );
 
         const problems = await evaluate(PAGE_CHECK);
