@@ -6,11 +6,12 @@ Website for **Homies**, a coffee and matcha cart in **Charlotte, NC**. Most
 visitors arrive on a phone from Instagram (@homies.nc), so the site is designed
 for a phone first and for Instagram's in-app browser in particular.
 
-**Status (2026-12-07): phase 1 is built and checked. It is not deployed and
-nothing further is approved.** The developer set these rules before any code
-and approved the plan artifact "Homies Site Plan" the same day
-(https://claude.ai/artifact/RzQ8sB65f3wV9HrDUQHaws). The phases and the
-decisions are in §2.
+**Status (2026-12-08): closed as client work; kept as a portfolio piece.** The
+developer showed the demo to Homies. They chose not to go ahead, and gave the
+developer permission to show it in a portfolio. Phases 2 to 4 will not be
+built; do not propose them. Phase 1 is live as a demo at
+https://homies-coffee-tan.vercel.app, and this repository is public. The plan
+the developer approved on 2026-12-07 and its decisions are in §2.
 
 Every rule below is a hard requirement unless the user explicitly overrides it.
 
@@ -51,12 +52,39 @@ The same process as the Motion Specialty Coffee project:
 | Phase | Scope                                                          | State                        |
 | ----- | -------------------------------------------------------------- | ---------------------------- |
 | 1     | The public page: hours, address, menu, Find us                 | Built and checked 2026-12-07 |
-| 2     | Owner editing: sign-in, menu and photo storage, today's notice | Not approved                 |
-| 3     | Contact and catering                                           | Not approved; "later"        |
-| 4     | Going public: domain, original artwork, search switched on     | Not approved                 |
+| 2     | Owner editing: sign-in, menu and photo storage, today's notice | Cancelled 2026-12-08         |
+| 3     | Contact and catering                                           | Cancelled 2026-12-08         |
+| 4     | Going public: domain, original artwork, search switched on     | Cancelled 2026-12-08         |
 
-The go-ahead was **"Phase 1 only, then check in"** (D14). Phase 1 is not
-deployed anywhere: deploying it was not part of the answers.
+The go-ahead was **"Phase 1 only, then check in"** (D14).
+
+**Live demo:** https://homies-coffee-tan.vercel.app (Vercel project
+`homies-coffee`, team `edar-velasquezs-projects`), deployed at the developer's
+request on 2026-12-07 so the business can be shown a first draft.
+
+- Deploy by hand from this folder: `vercel deploy --prod --yes`. A push to
+  GitHub does not deploy.
+- `NEXT_PUBLIC_SITE_URL` is set there for production. Indexing stays off.
+- **`homies-coffee.vercel.app` is someone else's site.** Never share or link
+  that address; ours ends in `-tan`.
+- After every deploy, check the live address signed out: the page returns 200,
+  the `og:image` tag points at the live address, `robots.txt` says
+  `Disallow: /`, and `npm run check:browser -- https://homies-coffee-tan.vercel.app`
+  passes.
+
+### The developer's decisions of 2026-12-08 (showcasing)
+
+- **The repository is public**, with a README written as a portfolio piece.
+  This replaces "private" in D13; the commit rules stay.
+- **Every page says it is a concept.** One line at the top and in the footer:
+  "Concept site by Edar Velasquez. Not the official Homies site. Current hours
+  are on @homies.nc." Nobody keeps the hours and address current, so the label
+  must stay for as long as the demo is live. The wording is in
+  `content/pages.ts`; the developer's name and address are `conceptBy` in
+  `lib/site-config.ts`.
+- **Search stays off** (D12). Never set `NEXT_PUBLIC_ALLOW_INDEXING=true` here.
+- The demo is listed on the developer's own site (`~/Projects/personalWebsite`,
+  `src/content/projects.ts`). That project has its own rules and branches.
 
 ### The developer's decisions of 2026-12-07
 
@@ -84,7 +112,7 @@ deployed anywhere: deploying it was not part of the answers.
   Streamline (§9).
 - **D14** Phase 1 only, then check in.
 
-Phase 2, as planned and not yet approved: port the owner sign-in from
+Phase 2, as it was planned (cancelled 2026-12-08, kept as a record): port the owner sign-in from
 Streamline's `origin/main` (read it with `git archive`; never edit Streamline),
 store the menu and photos (a database and photo storage on Vercel, to be
 confirmed then), and replace the body of `src/content/menu.ts` with the store.
@@ -226,7 +254,7 @@ src/
                         # not-found, robots, icon.png, opengraph-image.png
   components/
     ui/                 # ButtonLink, HighlightHeading
-    layout/             # SkipLink, SiteHeader, SiteFooter
+    layout/             # SkipLink, SiteHeader and SiteFooter (both carry the concept label)
     sections/           # VisitCard, Menu, MenuItemRow, FindUs
   content/              # menu.ts (the menu), images.ts, pages.ts (all copy)
   lib/
@@ -264,7 +292,9 @@ axe test, and `npm run check:browser` passes against the built site.
 
 ## 9. Git
 
-- A private GitHub repository (D13). Commit and push only when asked.
+- A public GitHub repository since 2026-12-08 (it was private under D13):
+  https://github.com/velas017/homies-coffee. Nothing private goes in a commit.
+  Commit and push only when asked.
 - **Commit messages carry no AI attribution.** Never add `Co-Authored-By: Claude …`,
   `Claude-Session: …`, "Generated with Claude Code", or any similar trailer to a
   commit message or pull request. The repo owner is the sole author. (The
