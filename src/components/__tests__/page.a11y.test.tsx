@@ -1,13 +1,14 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/page";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FindUs } from "@/components/sections/FindUs";
 import { Menu } from "@/components/sections/Menu";
 import { VisitCard } from "@/components/sections/VisitCard";
 import { menu } from "@/content/menu";
 import { pages } from "@/content/pages";
-import { directionsUrl, siteConfig } from "@/lib/site-config";
+import { conceptBy, directionsUrl, siteConfig } from "@/lib/site-config";
 import { expectNoA11yViolations } from "@/test/a11y";
 import { renderAccessible } from "@/test/render";
 
@@ -62,6 +63,29 @@ describe("the header", () => {
   it("shows their tagline", () => {
     render(<SiteHeader />);
     expect(screen.getByText(siteConfig.tagline)).toBeInTheDocument();
+  });
+});
+
+describe("the concept label", () => {
+  it("says at the top that this is not the business's own site", () => {
+    render(<SiteHeader />);
+    const notice = screen.getByText(pages.concept.notice);
+    expect(notice).toHaveTextContent("Not the official Homies site");
+    expect(notice).toHaveTextContent("@homies.nc");
+  });
+
+  it("says it again in the footer, with links to the developer and to Homies", async () => {
+    const { container } = render(<SiteFooter />);
+    await expectNoA11yViolations(container);
+    expect(screen.getByText(pages.concept.notice)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: pages.concept.portfolio })).toHaveAttribute(
+      "href",
+      conceptBy.url,
+    );
+    expect(screen.getByRole("link", { name: pages.visit.instagram })).toHaveAttribute(
+      "href",
+      siteConfig.instagram.url,
+    );
   });
 });
 

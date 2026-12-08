@@ -29,6 +29,16 @@ export const siteConfig = {
   },
 } as const;
 
+/**
+ * Who made this site. Homies did not: it is a concept the developer pitched to
+ * them and shows in a portfolio with their permission (2026-12-08). The page
+ * says so, because nobody is keeping its hours and address current.
+ */
+export const conceptBy = {
+  name: "Edar Velasquez",
+  url: "https://velasanothercoder.com",
+} as const;
+
 /** "1324 The Plaza, Charlotte, NC" */
 export function fullAddress(): string {
   const { street, city, region } = siteConfig.address;

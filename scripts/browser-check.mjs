@@ -187,9 +187,10 @@ async function main() {
         const loaded = once("Page.loadEventFired");
         await send("Page.navigate", { url: BASE + route });
         await loaded;
-        // Scroll through the page so lazy images load, then return to the top.
+        // Scroll through the page so lazy images start loading, return to the top,
+        // then wait for them: on a cold server the first resize takes a moment.
         await evaluate(
-          `(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 300)); })()`,
+          `(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await Promise.all([...document.images].map((img) => img.complete ? null : new Promise((r) => { img.addEventListener('load', r); img.addEventListener('error', r); setTimeout(r, 5000); }))); await new Promise((r) => setTimeout(r, 300)); })()`,
         );
 
         const problems = await evaluate(PAGE_CHECK);

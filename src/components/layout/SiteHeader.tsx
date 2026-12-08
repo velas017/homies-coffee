@@ -11,8 +11,11 @@ import { siteConfig } from "@/lib/site-config";
 export function SiteHeader() {
   const { logo } = brandImages;
   return (
-    <header className="px-4 pt-5 text-center">
-      <h1>
+    <header className="text-center">
+      <p className="border-b border-rule bg-mist px-4 py-2 text-xs">
+        {pages.concept.notice}
+      </p>
+      <h1 className="px-4 pt-5">
         <Image
           src={logo.src}
           width={logo.width}
@@ -24,7 +27,7 @@ export function SiteHeader() {
         />
         <span className="sr-only">, {pages.home.headingSuffix}</span>
       </h1>
-      <p className="mt-1 text-sm">{siteConfig.tagline}</p>
+      <p className="mt-1 px-4 text-sm">{siteConfig.tagline}</p>
     </header>
   );
 }

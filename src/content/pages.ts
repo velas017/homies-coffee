@@ -1,5 +1,5 @@
 import { hoursSummary } from "@/lib/hours";
-import { cityAndRegion, fullAddress, siteConfig } from "@/lib/site-config";
+import { cityAndRegion, conceptBy, fullAddress, siteConfig } from "@/lib/site-config";
 
 /**
  * Page titles and every line of interface copy. Words that describe the
@@ -32,6 +32,11 @@ export const pages = {
   findUs: {
     heading: "Find us",
     hoursLabel: "Hours",
+  },
+  /** Shown at the top and in the footer of every page (2026-12-08). */
+  concept: {
+    notice: `Concept site by ${conceptBy.name}. Not the official ${siteConfig.name} site. Current hours are on @${siteConfig.instagram.handle}.`,
+    portfolio: `${conceptBy.name}’s portfolio`,
   },
   footer: `${siteConfig.name} · ${siteConfig.descriptor} · ${cityAndRegion()}`,
   skipLink: "Skip to the menu",
